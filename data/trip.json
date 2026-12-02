@@ -1,0 +1,457 @@
+[
+  {
+    "description": "Taxi/Uber",
+    "payer": "lena",
+    "amount": "65.17",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "16.43",
+        "lena": "11.50",
+        "omar": "12.60",
+        "eli": "7.67",
+        "pia": "6.57",
+        "bob": "10.40"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "omar",
+    "amount": "369.46",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "42.63",
+        "lena": "73.89",
+        "omar": "34.10",
+        "eli": "82.42",
+        "pia": "71.05",
+        "bob": "65.37"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "bob",
+    "amount": "121.51",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "omar",
+    "amount": "67.64",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "bob",
+    "amount": "164.88",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "lena": "14.29",
+        "omar": "28.57",
+        "eli": "57.14"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "211.19",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "raj",
+    "amount": "60.94",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "eli",
+    "amount": "336.62",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "bob",
+    "amount": "142.29",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "pia",
+    "amount": "43.23",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "lena": "11.16",
+        "eli": "32.07"
+      }
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "pia",
+    "amount": "76.04",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "5.70",
+        "lena": "20.91",
+        "omar": "26.62",
+        "eli": "6.65",
+        "pia": "10.46",
+        "bob": "5.70"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "bob",
+    "amount": "135.00",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "raj": "21.74",
+        "lena": "17.39",
+        "omar": "8.70",
+        "eli": "26.09",
+        "pia": "17.39",
+        "bob": "8.69"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "omar",
+    "amount": "232.78",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "raj": "26.09",
+        "lena": "21.74",
+        "omar": "8.69",
+        "eli": "4.35",
+        "pia": "13.04",
+        "bob": "26.09"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "lena",
+    "amount": "160.09",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "raj",
+    "amount": "139.50",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "15.22",
+        "lena": "55.80",
+        "omar": "25.36",
+        "eli": "27.90",
+        "pia": "15.22"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "pia",
+    "amount": "62.31",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "eli",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "raj",
+    "amount": "47.36",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "6.68",
+        "lena": "10.32",
+        "omar": "7.90",
+        "eli": "14.57",
+        "pia": "4.25",
+        "bob": "3.64"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "pia",
+    "amount": "77.69",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "bob",
+    "amount": "604.45",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "77.99",
+        "lena": "116.99",
+        "omar": "82.87",
+        "eli": "34.12",
+        "pia": "146.24",
+        "bob": "146.24"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "pia",
+    "amount": "27.74",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "pia"
+      ]
+    }
+  },
+  {
+    "description": "Flights",
+    "payer": "bob",
+    "amount": "1054.35",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "48.36",
+        "lena": "241.82",
+        "omar": "125.75",
+        "eli": "125.75",
+        "pia": "290.19",
+        "bob": "222.48"
+      }
+    }
+  },
+  {
+    "description": "Hotel",
+    "payer": "pia",
+    "amount": "1204.91",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Car rental",
+    "payer": "bob",
+    "amount": "188.57",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "raj",
+        "lena",
+        "omar",
+        "eli",
+        "pia",
+        "bob"
+      ]
+    }
+  },
+  {
+    "description": "Venmo settle-up",
+    "payer": "pia",
+    "amount": "1180.47",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "bob": "1180.47"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "bob",
+    "amount": "43.43",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "4.71",
+        "lena": "5.23",
+        "omar": "5.76",
+        "eli": "6.80",
+        "pia": "13.60",
+        "bob": "7.33"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "omar",
+    "amount": "47.81",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "11.35",
+        "lena": "11.35",
+        "omar": "6.48",
+        "eli": "4.05",
+        "pia": "11.34",
+        "bob": "3.24"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "pia",
+    "amount": "305.08",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "raj": "5.88",
+        "lena": "29.41",
+        "omar": "11.77",
+        "eli": "29.41",
+        "pia": "17.65",
+        "bob": "5.88"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "eli",
+    "amount": "65.47",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "11.76",
+        "lena": "15.35",
+        "omar": "8.70",
+        "eli": "10.74",
+        "pia": "7.67",
+        "bob": "11.25"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "eli",
+    "amount": "90.89",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "raj": "10.65",
+        "lena": "17.75",
+        "omar": "17.04",
+        "eli": "17.75",
+        "pia": "8.52",
+        "bob": "19.18"
+      }
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "eli",
+    "amount": "175.54",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "lena": "51.45",
+        "pia": "81.72",
+        "bob": "42.37"
+      }
+    }
+  }
+]
