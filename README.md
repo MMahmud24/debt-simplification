@@ -9,8 +9,11 @@ Settle shared expenses (trips, groceries, rent) using the fewest possible paymen
 | `netting.py` | Hash-map netting algorithm (expenses -> one balance per person) |
 | `reduction.py` | Opposite-pair reduction algorithm |
 | `greedy.py` | Greedy settlement with two max-heaps (largest debtor pays largest creditor) |
+| `dp.py` | Bitmask DP exact settlement and hybrid (reduction + greedy + DP) pipeline |
 | `cli.py` | Runs the algorithms on a data file and prints results and timings |
 | `generator.py` | Generates a test data file into `data/` |
+| `tests.py` | Correctness and optimality tests across all algorithms |
+| `experiments.py` | Timing and optimality-gap experiments outputting CSV tables for charts |
 
 The algorithm files contain only the algorithm. `cli.py` does the setup (loading data, timing, printing).
 
@@ -20,6 +23,8 @@ The algorithm files contain only the algorithm. `cli.py` does the setup (loading
 python3 generator.py                                       # creates data/trip.json
 python3 cli.py data/trip.json                              # run the algorithms
 python3 cli.py data/trip.json --repeat 1000                # average timing over 1000 runs
+python3 tests.py                                           # run correctness tests
+python3 experiments.py                                     # run timing/optimality experiments
 ```
 
 Requires Python 3.6+, standard library only.

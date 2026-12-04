@@ -10,6 +10,7 @@ import argparse
 import json
 import time
 
+from dp import dp_settle, hybrid_settle
 from greedy import greedy_settle
 from netting import net_balances
 from reduction import reduce_opposite_pairs
@@ -77,8 +78,30 @@ def main():
     print_payments(combined)
     print(f"  time: {t_combined * 1e6:.2f} µs\n")
 
+    # (Eric): 4. Bitmask DP alone (exact) vs. 5. Hybrid (reduction + greedy + DP)
+    nonzero_count = sum(1 for b in balances.values() if b != 0)
+    if nonzero_count <= 18:
+        dp_rep = args.repeat if nonzero_count <= 12 else min(args.repeat, 10)
+        dp_only, t_dp = timed(dp_settle, balances, dp_rep)
+        print("== Bitmask DP ==")
+        print(f"  payments: {len(dp_only)}")
+        print_payments(dp_only)
+        print(f"  time: {t_dp * 1e6:.2f} µs\n")
+    else:
+        dp_only = None
+        print(f"== Bitmask DP ==\n  skipped ({nonzero_count} nonzero people > 18)\n")
+
+    hyb_rep = args.repeat if len(remaining) <= 12 else min(args.repeat, 10)
+    hybrid, t_hybrid = timed(hybrid_settle, balances, hyb_rep)
+    print("== Hybrid (reduction + greedy + DP) ==")
+    print(f"  payments: {len(hybrid)}")
+    print_payments(hybrid)
+    print(f"  time: {t_hybrid * 1e6:.2f} µs\n")
+
+    dp_summary = f", bitmask DP = {len(dp_only)} payments" if dp_only is not None else ""
     print(f"Summary: greedy alone = {len(greedy_only)} payments, "
-          f"reduction + greedy = {len(combined)} payments")
+          f"reduction + greedy = {len(combined)} payments"
+          f"{dp_summary}, hybrid = {len(hybrid)} payments")
 
 
 if __name__ == "__main__":
