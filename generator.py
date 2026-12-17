@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Generate one realistic trip-expense file in the data/ folder.
-
-Usage:
-    python3 generator.py                                  # 6 people, 30 transactions -> data/trip.json
-    python3 generator.py --people 10 --transactions 50 --name big
-
-Every file includes a mix of "opposite pairs" (people whose net balances are
-exactly +x and -x) alongside people who are not part of any pair.
-"""
-
 import argparse
 import json
 import random
@@ -21,13 +11,13 @@ DATA_DIR = Path(__file__).parent / "data"
 NAMES = ["alice", "bob", "cy", "dana", "eli", "fay", "gus", "hana", "ivan", "jo",
          "kai", "lena", "milo", "nora", "omar", "pia", "quinn", "raj", "sue", "tom"]
 
-# description: (min $, max $, scales with group size?, split types, weight)
-BIG = {  # one-off bookings, usually paid by one organizer
+BIG = {
     "Flights":    (150, 450,  True,  ["exact", "equal"]),
     "Hotel":      (300, 1800, False, ["equal", "exact", "percent"]),
     "Car rental": (150, 600,  False, ["equal", "percent"]),
 }
-DAILY = {  # everyday expenses
+
+DAILY = {
     "Dinner":         (15, 55,  True,  ["exact", "equal"], 6),
     "Lunch":          (8,  30,  True,  ["exact", "equal"], 5),
     "Breakfast":      (6,  20,  True,  ["equal", "exact"], 3),
@@ -40,105 +30,157 @@ DAILY = {  # everyday expenses
     "Souvenirs":      (10, 80,  False, ["exact"], 2),
 }
 
-
 def money(cents):
     return f"{cents // 100}.{cents % 100:02d}"
 
-
 def divide(total, weights):
-    """Split `total` into integer parts proportional to weights; parts sum exactly."""
-    s = sum(weights)
-    parts = [total * w // s for w in weights]
-    for i in sorted(range(len(weights)), key=lambda i: -((total * weights[i]) % s))[:total - sum(parts)]:
+    weight_sum = sum(weights)
+    parts = []
+    remainders = []
+    for i in range(len(weights)):
+        parts.append(total * weights[i] // weight_sum)
+        remainder = total * weights[i] % weight_sum
+        remainders.append((-remainder, i))
+
+    leftover = total - sum(parts)
+    remainders.sort()
+    for j in range(leftover):
+        i = remainders[j][1]
         parts[i] += 1
     return parts
 
+def random_weights(rng, count, low, high):
+    weights = []
+    for i in range(count):
+        weights.append(rng.randint(low, high))
+    return weights
+
+def to_money_dict(people, parts):
+    result = {}
+    for i in range(len(people)):
+        result[people[i]] = money(parts[i])
+    return result
 
 def make_split(rng, kind, total, group):
-    people = rng.sample(group, rng.randint(2, len(group))) if rng.random() < 0.45 else list(group)
+    if rng.random() < 0.45:
+        size = rng.randint(2, len(group))
+        people = rng.sample(group, size)
+    else:
+        people = list(group)
     people.sort(key=group.index)
+
     if kind == "equal":
         return {"type": "equal", "participants": people}
+
     if kind == "percent":
-        parts = divide(10000, [rng.randint(1, 6) for _ in people])
-        return {"type": "percent", "percents": {p: money(x) for p, x in zip(people, parts)}}
-    parts = divide(total, [rng.randint(5, 30) for _ in people])
-    return {"type": "exact", "amounts": {p: money(x) for p, x in zip(people, parts)}}
+        weights = random_weights(rng, len(people), 1, 6)
+        parts = divide(10000, weights)
+        return {"type": "percent", "percents": to_money_dict(people, parts)}
 
+    weights = random_weights(rng, len(people), 5, 30)
+    parts = divide(total, weights)
+    return {"type": "exact", "amounts": to_money_dict(people, parts)}
 
-def make_expense(rng, desc, spec, group, payer=None):
-    lo, hi, scales, kinds = spec[:4]
-    amount = rng.uniform(lo, hi)
-    if scales:
+def make_expense(rng, description, spec, group, payer=None):
+    low = spec[0]
+    high = spec[1]
+    scales_with_group = spec[2]
+    split_types = spec[3]
+
+    amount = rng.uniform(low, high)
+    if scales_with_group:
         amount *= max(2, len(group) * rng.uniform(0.6, 1.0))
-    total = max(100, round(amount * 100))
-    return {"description": desc, "payer": payer or rng.choice(group), "amount": money(total),
-            "split": make_split(rng, rng.choice(kinds), total, group)}
+    total = round(amount * 100)
 
+    if payer is None:
+        payer = rng.choice(group)
 
-def plant_pairs(rng, entries, group, n_pairs):
-    """Add 'settle-up' entries so n_pairs pairs end with exactly opposite balances.
+    kind = rng.choice(split_types)
+    split = make_split(rng, kind, total, group)
+    return {"description": description, "payer": payer, "amount": money(total), "split": split}
 
-    One person is held out as a sink that absorbs each adjustment, so pairs
-    never disturb each other.
-    """
+def plant_pairs(rng, entries, group, pair_count):
     people = rng.sample(group, len(group))
-    sink, rest = people[0], people[1:]
-    balance = net_balances(entries)
-    for i in range(n_pairs):
-        u, v = rest[2 * i], rest[2 * i + 1]
-        t = -(balance.get(u, 0) + balance.get(v, 0))  # u pays t so bal[u] == -bal[v]
-        if t == 0:
-            continue
-        payer, owes = (u, sink) if t > 0 else (sink, u)
-        entries.append({"description": rng.choice(["Reimbursement", "Venmo settle-up", "Cash advance"]),
-                        "payer": payer, "amount": money(abs(t)),
-                        "split": {"type": "exact", "amounts": {owes: money(abs(t))}}})
-        balance[u] = balance.get(u, 0) + t
-        balance[sink] = balance.get(sink, 0) - t
+    sink = people[0]
+    others = people[1:]
+    balances = net_balances(entries)
 
+    for i in range(pair_count):
+        first = others[2 * i]
+        second = others[2 * i + 1]
+
+        difference = -(balances.get(first, 0) + balances.get(second, 0))
+        if difference == 0:
+            continue
+
+        if difference > 0:
+            payer = first
+            owes = sink
+        else:
+            payer = sink
+            owes = first
+
+        amount = money(abs(difference))
+        description = rng.choice(["Reimbursement", "Venmo settle-up", "Cash advance"])
+        entries.append({"description": description, "payer": payer, "amount": amount,
+                        "split": {"type": "exact", "amounts": {owes: amount}}})
+
+        balances[first] = balances.get(first, 0) + difference
+        balances[sink] = balances.get(sink, 0) - difference
 
 def generate(people, transactions, seed=None):
     rng = random.Random(seed)
     group = rng.sample(NAMES, people)
-    n_pairs = max(1, (people - 1) // 3)  # roughly a third of people sit in pairs, rest do not
-    n_regular = max(1, transactions - n_pairs)
+    pair_count = max(1, (people - 1) // 3)
+    regular_count = max(1, transactions - pair_count)
 
     entries = []
     organizer = rng.choice(group)
-    for desc in list(BIG)[:n_regular // 4]:
-        entries.append(make_expense(rng, desc, BIG[desc], group, organizer if rng.random() < 0.7 else None))
-    daily = list(DAILY)
-    weights = [DAILY[d][4] for d in daily]
-    while len(entries) < n_regular:
-        desc = rng.choices(daily, weights)[0]
-        entries.append(make_expense(rng, desc, DAILY[desc], group))
+    big_names = list(BIG)
+    for description in big_names[:regular_count // 4]:
+        if rng.random() < 0.7:
+            payer = organizer
+        else:
+            payer = None
+        entries.append(make_expense(rng, description, BIG[description], group, payer))
 
-    plant_pairs(rng, entries, group, n_pairs)
+    daily_names = list(DAILY)
+    daily_weights = []
+    for name in daily_names:
+        daily_weights.append(DAILY[name][4])
+
+    while len(entries) < regular_count:
+        description = rng.choices(daily_names, daily_weights)[0]
+        entries.append(make_expense(rng, description, DAILY[description], group))
+
+    plant_pairs(rng, entries, group, pair_count)
     rng.shuffle(entries)
     return entries
 
-
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--people", type=int, default=6, help="number of people, 3-20 (default 6)")
-    ap.add_argument("--transactions", type=int, default=30, help="number of expenses (default 30)")
-    ap.add_argument("--name", default="trip", help="output file name, written to data/ (default trip)")
-    args = ap.parse_args()
-    if not 3 <= args.people <= len(NAMES):
-        ap.error(f"--people must be between 3 and {len(NAMES)}")
-    if args.transactions < 1:
-        ap.error("--transactions must be at least 1")
+    parser = argparse.ArgumentParser(description="Generate one realistic trip-expense file in the data/ folder.")
+    parser.add_argument("--people", type=int, default=6, help="number of people, 3-20 (default 6)")
+    parser.add_argument("--transactions", type=int, default=30, help="number of expenses (default 30)")
+    parser.add_argument("--name", default="trip", help="output file name, written to data/ (default trip)")
+    args = parser.parse_args()
 
-    name = Path(args.name).name
+    if args.people < 3 or args.people > len(NAMES):
+        parser.error(f"--people must be between 3 and {len(NAMES)}")
+    if args.transactions < 1:
+        parser.error("--transactions must be at least 1")
+
+    name = args.name
     if not name.endswith(".json"):
         name += ".json"
     DATA_DIR.mkdir(exist_ok=True)
     path = DATA_DIR / name
-    entries = generate(args.people, args.transactions)
-    path.write_text(json.dumps(entries, indent=2) + "\n")
-    print(f"wrote {path.relative_to(Path(__file__).parent)} ({args.people} people, {len(entries)} transactions)")
 
+    entries = generate(args.people, args.transactions)
+    with open(path, "w") as f:
+        f.write(json.dumps(entries, indent=2) + "\n")
+
+    short_path = path.relative_to(Path(__file__).parent)
+    print(f"wrote {short_path} ({args.people} people, {len(entries)} transactions)")
 
 if __name__ == "__main__":
     main()

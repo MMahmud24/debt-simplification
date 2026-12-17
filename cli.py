@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Run the debt simplification algorithms on a data file and print results.
-
-Usage:
-    python3 cli.py data/trip.json
-    python3 cli.py data/trip.json --repeat 1000   # average timing over many runs
-"""
-
 import argparse
 import json
 import time
@@ -15,94 +8,112 @@ from greedy import greedy_settle
 from netting import net_balances
 from reduction import reduce_opposite_pairs
 
+DP_MAX_PEOPLE = 18
+DP_FULL_REPEAT_PEOPLE = 12
 
-def money(cents):
-    sign = "-" if cents < 0 else ""
-    return f"{sign}${abs(cents) // 100:,}.{abs(cents) % 100:02d}"
-
-
-def timed(fn, arg, repeat):
-    """Run fn(arg) `repeat` times; return (result, average seconds)."""
-    start = time.perf_counter()
-    for _ in range(repeat):
-        result = fn(arg)
-    return result, (time.perf_counter() - start) / repeat
-
-
-def reduce_then_greedy(balances):
-    """Reduction first, then greedy on whoever is left. Returns all payments."""
+def reduction_plus_greedy(balances):
     pair_payments, remaining = reduce_opposite_pairs(balances)
     return pair_payments + greedy_settle(remaining)
 
+def money(cents):
+    sign = ""
+    if cents < 0:
+        sign = "-"
+    dollars = abs(cents) // 100
+    leftover_cents = abs(cents) % 100
+    return f"{sign}${dollars:,}.{leftover_cents:02d}"
+
+def timed(function, data, repeat):
+    start = time.perf_counter()
+    for i in range(repeat):
+        result = function(data)
+    end = time.perf_counter()
+    return result, (end - start) / repeat
+
+def check_settles(balances, payments):
+    left = dict(balances)
+    for debtor, creditor, cents in payments:
+        left[debtor] += cents
+        left[creditor] -= cents
+
+    for person in left:
+        if left[person] != 0:
+            return False
+    return True
+
+def print_balances(balances):
+    people = sorted(balances, key=balances.get, reverse=True)
+    for person in people:
+        print(f"  {person:<8} {money(balances[person]):>12}")
 
 def print_payments(payments):
     for debtor, creditor, cents in payments:
-        print(f"    {debtor} pays {creditor} {money(cents)}")
+        print(f"  {debtor} pays {creditor} {money(cents)}")
 
+def print_comparison(results):
+    payment_counts = []
+    for name, payments, seconds in results:
+        payment_counts.append(len(payments))
+    best = min(payment_counts)
+
+    print("\n== Comparison ==")
+    print(f"  {'Algorithm':<20} {'Payments':>8} {'vs best':>8} {'Time (µs)':>10}")
+    for name, payments, seconds in results:
+        count = len(payments)
+        print(f"  {name:<20} {count:>8} {count - best:>+8} {seconds * 1e6:>10.2f}")
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("file", help="expense JSON file")
-    ap.add_argument("--repeat", type=int, default=1, help="runs per algorithm for timing (default 1)")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(description="Compare debt settlement algorithms on a data file.")
+    parser.add_argument("file", help="expense JSON file")
+    parser.add_argument("--repeat", type=int, default=1, help="runs per algorithm for timing (default 1)")
+    parser.add_argument("--quiet", action="store_true", help="skip payment lists, show only the comparison table")
+    args = parser.parse_args()
 
     with open(args.file) as f:
         expenses = json.load(f)
 
-    # 1. Hash-map netting
-    balances, t_net = timed(net_balances, expenses, args.repeat)
-    print(f"{args.file}: {len(expenses)} expenses, {len(balances)} people\n")
-    print("== Hash-map netting ==")
-    for p in sorted(balances, key=balances.get, reverse=True):
-        print(f"  {p:<8} {money(balances[p]):>12}")
-    print(f"  time: {t_net * 1e6:.2f} µs\n")
+    balances, net_time = timed(net_balances, expenses, args.repeat)
+    print(f"{args.file}: {len(expenses)} expenses, {len(balances)} people")
+    print(f"\n== Netting (time: {net_time * 1e6:.2f} µs) ==")
+    print_balances(balances)
 
-    # 2. Opposite-pair reduction
-    (pairs, remaining), t_red = timed(reduce_opposite_pairs, balances, args.repeat)
-    print("== Opposite-pair reduction ==")
-    print(f"  pairs cancelled: {len(pairs)}")
-    print_payments(pairs)
-    print(f"  still unsettled: {len(remaining)} people")
-    print(f"  time: {t_red * 1e6:.2f} µs\n")
+    nonzero = 0
+    for person in balances:
+        if balances[person] != 0:
+            nonzero += 1
 
-    # 3. Greedy alone (baseline) vs. reduction + greedy
-    greedy_only, t_greedy = timed(greedy_settle, balances, args.repeat)
-    print("== Greedy alone ==")
-    print(f"  payments: {len(greedy_only)}")
-    print_payments(greedy_only)
-    print(f"  time: {t_greedy * 1e6:.2f} µs\n")
+    algorithms = [
+        ("Greedy", greedy_settle),
+        ("Reduction + Greedy", reduction_plus_greedy),
+        ("Exact DP", dp_settle),
+        ("Hybrid", hybrid_settle),
+    ]
 
-    combined, t_combined = timed(reduce_then_greedy, balances, args.repeat)
-    print("== Reduction + greedy ==")
-    print(f"  payments: {len(combined)}")
-    print_payments(combined)
-    print(f"  time: {t_combined * 1e6:.2f} µs\n")
+    results = []
+    for name, function in algorithms:
+        repeat = args.repeat
 
-    # (Eric): 4. Bitmask DP alone (exact) vs. 5. Hybrid (reduction + greedy + DP)
-    nonzero_count = sum(1 for b in balances.values() if b != 0)
-    if nonzero_count <= 18:
-        dp_rep = args.repeat if nonzero_count <= 12 else min(args.repeat, 10)
-        dp_only, t_dp = timed(dp_settle, balances, dp_rep)
-        print("== Bitmask DP ==")
-        print(f"  payments: {len(dp_only)}")
-        print_payments(dp_only)
-        print(f"  time: {t_dp * 1e6:.2f} µs\n")
-    else:
-        dp_only = None
-        print(f"== Bitmask DP ==\n  skipped ({nonzero_count} nonzero people > 18)\n")
+        if name == "Exact DP":
+            if nonzero > DP_MAX_PEOPLE:
+                print(f"\n== {name} ==\n  skipped ({nonzero} nonzero people > {DP_MAX_PEOPLE})")
+                continue
+            if nonzero > DP_FULL_REPEAT_PEOPLE:
+                repeat = min(repeat, 10)
 
-    hyb_rep = args.repeat if len(remaining) <= 12 else min(args.repeat, 10)
-    hybrid, t_hybrid = timed(hybrid_settle, balances, hyb_rep)
-    print("== Hybrid (reduction + greedy + DP) ==")
-    print(f"  payments: {len(hybrid)}")
-    print_payments(hybrid)
-    print(f"  time: {t_hybrid * 1e6:.2f} µs\n")
+        if name == "Hybrid":
+            pairs, remaining = reduce_opposite_pairs(balances)
+            if len(remaining) > DP_FULL_REPEAT_PEOPLE:
+                repeat = min(repeat, 10)
 
-    dp_summary = f", bitmask DP = {len(dp_only)} payments" if dp_only is not None else ""
-    print(f"Summary: greedy alone = {len(greedy_only)} payments, "
-          f"reduction + greedy = {len(combined)} payments"
-          f"{dp_summary}, hybrid = {len(hybrid)} payments")
+        payments, seconds = timed(function, balances, repeat)
+        assert check_settles(balances, payments), f"{name} did not settle all debts"
+        results.append((name, payments, seconds))
 
+        if not args.quiet:
+            print(f"\n== {name} ==")
+            print_payments(payments)
+
+    print_comparison(results)
 
 if __name__ == "__main__":
     main()

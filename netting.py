@@ -1,61 +1,79 @@
-"""Hash-map netting: turn a list of expenses into one net balance per person.
-
-The payer is credited the full amount and each participant is debited their
-share. Balances are integer cents; positive = is owed money, negative = owes.
-Runs in O(total participants across all expenses) with a dict of balances.
-"""
-
-from collections import defaultdict
 from decimal import Decimal
 
-
 def to_cents(s):
-    """'84.50' -> 8450"""
     return int((Decimal(s) * 100).to_integral_value())
 
-
 def shares_equal(total, participants):
-    # leftover cents go to the first participants so the shares sum exactly
-    base, rem = divmod(total, len(participants))
-    return {p: base + (1 if i < rem else 0) for i, p in enumerate(participants)}
+    count = len(participants)
+    base = total // count
+    leftover = total % count
 
-
-def shares_percent(total, percents):
-    pts = {p: to_cents(v) for p, v in percents.items()}
-    denom = sum(pts.values())
-    shares = {p: total * v // denom for p, v in pts.items()}
-    leftover = total - sum(shares.values())
-    # largest remainder gets the leftover cents
-    for p in sorted(pts, key=lambda p: -((total * pts[p]) % denom))[:leftover]:
-        shares[p] += 1
+    shares = {}
+    for i in range(count):
+        person = participants[i]
+        shares[person] = base
+        if i < leftover:
+            shares[person] += 1
     return shares
 
+def shares_percent(total, percents):
+    points = {}
+    for person in percents:
+        points[person] = to_cents(percents[person])
+    total_points = sum(points.values())
+
+    shares = {}
+    remainders = []
+    position = 0
+    for person in points:
+        shares[person] = total * points[person] // total_points
+        remainder = total * points[person] % total_points
+        remainders.append((-remainder, position, person))
+        position += 1
+
+    leftover = total - sum(shares.values())
+    remainders.sort()
+    for i in range(leftover):
+        person = remainders[i][2]
+        shares[person] += 1
+    return shares
 
 def shares_exact(total, amounts):
-    shares = {p: to_cents(v) for p, v in amounts.items()}
+    shares = {}
+    for person in amounts:
+        shares[person] = to_cents(amounts[person])
+
     if sum(shares.values()) != total:
         raise ValueError(f"exact split does not sum to the amount: {shares}")
     return shares
 
-
 def get_shares(expense):
     total = to_cents(expense["amount"])
     split = expense["split"]
-    if split["type"] == "equal":
-        return total, shares_equal(total, split["participants"])
-    if split["type"] == "percent":
-        return total, shares_percent(total, split["percents"])
-    if split["type"] == "exact":
-        return total, shares_exact(total, split["amounts"])
-    raise ValueError(f"unknown split type: {split['type']!r}")
 
+    if split["type"] == "equal":
+        shares = shares_equal(total, split["participants"])
+    elif split["type"] == "percent":
+        shares = shares_percent(total, split["percents"])
+    elif split["type"] == "exact":
+        shares = shares_exact(total, split["amounts"])
+    else:
+        raise ValueError(f"unknown split type: {split['type']!r}")
+
+    return total, shares
 
 def net_balances(expenses):
-    """Returns {person: balance_in_cents}; balances sum to zero."""
-    balance = defaultdict(int)
-    for e in expenses:
-        total, shares = get_shares(e)
-        balance[e["payer"]] += total
-        for person, share in shares.items():
-            balance[person] -= share
-    return dict(balance)
+    balances = {}
+    for expense in expenses:
+        total, shares = get_shares(expense)
+
+        payer = expense["payer"]
+        if payer not in balances:
+            balances[payer] = 0
+        balances[payer] += total
+
+        for person in shares:
+            if person not in balances:
+                balances[person] = 0
+            balances[person] -= shares[person]
+    return balances

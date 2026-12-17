@@ -1,0 +1,2769 @@
+[
+  {
+    "description": "Groceries",
+    "payer": "fay",
+    "amount": "428.74",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "4.45",
+        "gus": "6.67",
+        "bob": "2.22",
+        "alice": "2.22",
+        "jo": "13.33",
+        "eli": "2.22",
+        "nora": "4.45",
+        "cy": "2.22",
+        "fay": "6.67",
+        "hana": "6.67",
+        "quinn": "2.22",
+        "lena": "13.33",
+        "raj": "8.89",
+        "tom": "11.11",
+        "dana": "8.89",
+        "milo": "4.44"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "alice",
+    "amount": "340.93",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "583.64",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "59.69",
+        "bob": "139.28",
+        "nora": "86.22",
+        "lena": "185.70",
+        "dana": "112.75"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "nora",
+    "amount": "213.07",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "quinn",
+    "amount": "186.67",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "16.87",
+        "gus": "15.74",
+        "bob": "11.81",
+        "alice": "15.74",
+        "jo": "14.06",
+        "eli": "9.00",
+        "nora": "9.00",
+        "cy": "5.62",
+        "fay": "11.24",
+        "hana": "12.37",
+        "quinn": "4.50",
+        "lena": "11.81",
+        "raj": "5.62",
+        "tom": "14.06",
+        "dana": "13.49",
+        "milo": "15.74"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "alice",
+    "amount": "302.35",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "alice",
+        "quinn",
+        "lena",
+        "tom",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "gus",
+    "amount": "642.26",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "57.14",
+        "gus": "36.57",
+        "bob": "45.71",
+        "alice": "32.00",
+        "jo": "32.00",
+        "eli": "38.86",
+        "nora": "54.85",
+        "cy": "36.57",
+        "fay": "20.57",
+        "hana": "57.14",
+        "quinn": "20.57",
+        "lena": "20.57",
+        "raj": "43.43",
+        "tom": "54.85",
+        "dana": "52.57",
+        "milo": "38.86"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "eli",
+    "amount": "915.21",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "gus",
+    "amount": "368.33",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "bob": "73.00",
+        "nora": "39.82",
+        "cy": "19.91",
+        "hana": "46.46",
+        "raj": "92.91",
+        "tom": "96.23"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "402.48",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "23.53",
+        "gus": "13.62",
+        "bob": "24.77",
+        "alice": "6.19",
+        "jo": "33.44",
+        "eli": "37.15",
+        "nora": "19.81",
+        "cy": "34.68",
+        "fay": "32.20",
+        "hana": "23.53",
+        "quinn": "28.48",
+        "lena": "26.01",
+        "raj": "21.05",
+        "tom": "9.91",
+        "dana": "33.44",
+        "milo": "34.67"
+      }
+    }
+  },
+  {
+    "description": "Souvenirs",
+    "payer": "lena",
+    "amount": "54.76",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "3.65",
+        "bob": "7.91",
+        "alice": "7.00",
+        "jo": "3.95",
+        "eli": "5.17",
+        "nora": "4.56",
+        "fay": "2.74",
+        "lena": "4.56",
+        "raj": "5.48",
+        "tom": "7.00",
+        "dana": "2.74"
+      }
+    }
+  },
+  {
+    "description": "Cash advance",
+    "payer": "gus",
+    "amount": "3326.53",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "hana": "3326.53"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "bob",
+    "amount": "239.08",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "11.05",
+        "gus": "8.04",
+        "bob": "23.10",
+        "alice": "26.12",
+        "jo": "15.07",
+        "eli": "8.04",
+        "nora": "24.11",
+        "cy": "8.04",
+        "fay": "22.10",
+        "hana": "29.13",
+        "quinn": "14.06",
+        "lena": "13.06",
+        "raj": "18.08",
+        "tom": "5.02",
+        "dana": "6.03",
+        "milo": "8.03"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "gus",
+    "amount": "266.77",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "28.55",
+        "gus": "15.75",
+        "bob": "15.75",
+        "alice": "6.89",
+        "jo": "12.80",
+        "eli": "21.66",
+        "nora": "20.67",
+        "cy": "17.72",
+        "fay": "18.70",
+        "hana": "12.80",
+        "quinn": "8.86",
+        "lena": "16.73",
+        "raj": "20.67",
+        "tom": "28.55",
+        "dana": "4.92",
+        "milo": "15.75"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "gus",
+    "amount": "226.49",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "16.96",
+        "bob": "16.35",
+        "alice": "15.75",
+        "jo": "16.35",
+        "eli": "9.69",
+        "nora": "12.11",
+        "cy": "15.74",
+        "fay": "11.51",
+        "hana": "12.72",
+        "quinn": "15.74",
+        "lena": "16.35",
+        "raj": "15.74",
+        "tom": "18.17",
+        "dana": "16.96",
+        "milo": "16.35"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "jo",
+    "amount": "30.30",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "tom",
+    "amount": "21.04",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "1.60",
+        "gus": "0.96",
+        "bob": "0.80",
+        "alice": "1.52",
+        "jo": "0.40",
+        "eli": "1.92",
+        "nora": "1.04",
+        "cy": "1.12",
+        "fay": "1.92",
+        "hana": "2.08",
+        "quinn": "1.92",
+        "lena": "2.24",
+        "raj": "0.72",
+        "tom": "0.88",
+        "dana": "0.72",
+        "milo": "1.20"
+      }
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "lena",
+    "amount": "395.80",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "nora",
+    "amount": "427.58",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "11.77",
+        "gus": "1.96",
+        "bob": "5.88",
+        "alice": "11.77",
+        "jo": "1.96",
+        "eli": "1.96",
+        "nora": "7.84",
+        "cy": "9.81",
+        "fay": "3.92",
+        "hana": "5.88",
+        "quinn": "3.92",
+        "lena": "9.81",
+        "raj": "3.92",
+        "tom": "9.80",
+        "dana": "5.88",
+        "milo": "3.92"
+      }
+    }
+  },
+  {
+    "description": "Car rental",
+    "payer": "raj",
+    "amount": "433.80",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "gus": "37.50",
+        "fay": "62.50"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "bob",
+    "amount": "245.71",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "19.37",
+        "gus": "26.51",
+        "bob": "17.33",
+        "alice": "8.16",
+        "jo": "26.51",
+        "eli": "18.35",
+        "nora": "11.21",
+        "cy": "5.10",
+        "fay": "10.19",
+        "hana": "23.45",
+        "quinn": "5.10",
+        "lena": "22.43",
+        "raj": "14.27",
+        "tom": "20.39",
+        "dana": "8.16",
+        "milo": "9.18"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "tom",
+    "amount": "36.24",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "alice",
+    "amount": "690.45",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "lena",
+    "amount": "38.85",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "raj",
+    "amount": "56.73",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "1.25",
+        "gus": "2.08",
+        "bob": "1.46",
+        "alice": "4.36",
+        "jo": "5.20",
+        "eli": "6.23",
+        "nora": "4.16",
+        "cy": "5.40",
+        "fay": "5.40",
+        "hana": "1.66",
+        "lena": "1.45",
+        "raj": "2.70",
+        "tom": "4.57",
+        "dana": "5.61",
+        "milo": "5.20"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "hana",
+    "amount": "480.59",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "30.04",
+        "eli": "48.81",
+        "nora": "26.28",
+        "fay": "67.58",
+        "hana": "22.53",
+        "quinn": "33.79",
+        "lena": "41.30",
+        "raj": "33.79",
+        "tom": "97.62",
+        "dana": "78.85"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "lena",
+    "amount": "574.28",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "96.87",
+        "alice": "117.62",
+        "nora": "131.46",
+        "lena": "69.19",
+        "dana": "41.52",
+        "milo": "117.62"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "hana",
+    "amount": "568.54",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "85.11",
+        "bob": "64.68",
+        "jo": "34.05",
+        "eli": "23.83",
+        "cy": "34.04",
+        "hana": "74.90",
+        "quinn": "37.45",
+        "lena": "54.47",
+        "raj": "91.92",
+        "tom": "27.24",
+        "dana": "40.85"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "raj",
+    "amount": "594.86",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "alice",
+    "amount": "439.71",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "38.16",
+        "gus": "28.21",
+        "bob": "34.84",
+        "alice": "8.30",
+        "jo": "16.59",
+        "eli": "36.50",
+        "nora": "11.62",
+        "cy": "11.61",
+        "fay": "31.53",
+        "hana": "31.53",
+        "quinn": "39.82",
+        "lena": "46.46",
+        "raj": "29.87",
+        "tom": "19.91",
+        "dana": "26.55",
+        "milo": "28.21"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "bob",
+    "amount": "428.13",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "34.77",
+        "bob": "26.08",
+        "jo": "47.81",
+        "eli": "15.21",
+        "cy": "36.94",
+        "fay": "17.39",
+        "hana": "23.91",
+        "quinn": "56.50",
+        "lena": "60.85",
+        "raj": "52.16",
+        "dana": "32.60",
+        "milo": "23.91"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "fay",
+    "amount": "48.66",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "cy",
+    "amount": "495.20",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "alice",
+        "jo",
+        "eli",
+        "quinn",
+        "lena",
+        "tom"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "232.98",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "17.01",
+        "gus": "20.71",
+        "bob": "11.09",
+        "alice": "9.61",
+        "jo": "21.45",
+        "eli": "19.23",
+        "nora": "3.70",
+        "cy": "12.57",
+        "fay": "19.97",
+        "hana": "7.40",
+        "quinn": "19.23",
+        "lena": "17.75",
+        "raj": "20.71",
+        "tom": "8.88",
+        "dana": "4.44",
+        "milo": "19.23"
+      }
+    }
+  },
+  {
+    "description": "Hotel",
+    "payer": "raj",
+    "amount": "867.97",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "7.55",
+        "gus": "3.77",
+        "bob": "9.44",
+        "alice": "1.89",
+        "jo": "11.32",
+        "eli": "1.89",
+        "nora": "1.89",
+        "cy": "5.66",
+        "fay": "9.43",
+        "hana": "11.32",
+        "quinn": "3.77",
+        "lena": "3.77",
+        "raj": "9.43",
+        "tom": "5.66",
+        "dana": "7.55",
+        "milo": "5.66"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "quinn",
+    "amount": "288.37",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "6.48",
+        "gus": "9.72",
+        "bob": "25.92",
+        "alice": "22.68",
+        "jo": "20.52",
+        "eli": "12.96",
+        "nora": "24.84",
+        "cy": "9.72",
+        "fay": "19.44",
+        "hana": "23.76",
+        "quinn": "24.84",
+        "lena": "16.20",
+        "raj": "32.41",
+        "tom": "16.20",
+        "dana": "12.96",
+        "milo": "9.72"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "cy",
+    "amount": "321.70",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "9.38",
+        "gus": "7.81",
+        "bob": "4.69",
+        "alice": "7.81",
+        "jo": "4.69",
+        "eli": "9.38",
+        "nora": "9.38",
+        "cy": "1.56",
+        "fay": "7.81",
+        "hana": "3.12",
+        "quinn": "7.81",
+        "lena": "4.69",
+        "raj": "3.12",
+        "tom": "7.81",
+        "dana": "4.69",
+        "milo": "6.25"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "jo",
+    "amount": "426.12",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "dana",
+    "amount": "849.72",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "gus",
+        "alice",
+        "nora",
+        "cy",
+        "fay",
+        "quinn",
+        "lena",
+        "raj",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "dana",
+    "amount": "50.11",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "4.52",
+        "gus": "2.36",
+        "bob": "1.57",
+        "alice": "2.36",
+        "jo": "3.34",
+        "eli": "4.32",
+        "nora": "4.72",
+        "cy": "3.54",
+        "fay": "4.91",
+        "hana": "3.93",
+        "quinn": "0.98",
+        "lena": "1.18",
+        "raj": "5.31",
+        "tom": "3.73",
+        "dana": "1.57",
+        "milo": "1.77"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "quinn",
+    "amount": "303.88",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "29.79",
+        "gus": "27.41",
+        "bob": "35.75",
+        "alice": "19.07",
+        "jo": "8.34",
+        "eli": "30.98",
+        "nora": "11.92",
+        "cy": "10.73",
+        "fay": "9.53",
+        "hana": "5.96",
+        "quinn": "10.73",
+        "lena": "10.72",
+        "raj": "25.03",
+        "tom": "22.64",
+        "dana": "22.64",
+        "milo": "22.64"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "hana",
+    "amount": "1488.33",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "72.60",
+        "gus": "46.67",
+        "bob": "140.02",
+        "alice": "155.57",
+        "jo": "77.79",
+        "eli": "119.27",
+        "nora": "114.09",
+        "cy": "67.42",
+        "fay": "150.39",
+        "hana": "93.35",
+        "quinn": "119.27",
+        "lena": "31.12",
+        "raj": "119.27",
+        "tom": "82.97",
+        "dana": "36.30",
+        "milo": "62.23"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "quinn",
+    "amount": "464.36",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "quinn",
+    "amount": "20.47",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "tom",
+    "amount": "195.94",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "alice",
+    "amount": "232.20",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "cy",
+    "amount": "444.53",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "milo",
+    "amount": "37.98",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "1.50",
+        "gus": "2.77",
+        "bob": "2.89",
+        "alice": "1.15",
+        "jo": "3.46",
+        "eli": "0.69",
+        "nora": "3.12",
+        "cy": "2.89",
+        "fay": "2.65",
+        "hana": "1.73",
+        "quinn": "1.85",
+        "lena": "3.35",
+        "raj": "3.12",
+        "tom": "1.50",
+        "dana": "3.00",
+        "milo": "2.31"
+      }
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "bob",
+    "amount": "124.45",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "35.98",
+        "eli": "31.49",
+        "nora": "25.49",
+        "hana": "31.49"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "lena",
+    "amount": "156.64",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "29.58",
+        "gus": "24.10",
+        "bob": "29.57",
+        "jo": "12.05",
+        "cy": "26.29",
+        "fay": "23.00",
+        "hana": "12.05"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "hana",
+    "amount": "250.09",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "4.65",
+        "gus": "4.65",
+        "bob": "18.59",
+        "alice": "13.02",
+        "jo": "16.73",
+        "eli": "5.58",
+        "nora": "14.88",
+        "cy": "26.96",
+        "fay": "23.24",
+        "hana": "14.88",
+        "quinn": "19.52",
+        "lena": "13.02",
+        "raj": "21.38",
+        "tom": "8.37",
+        "dana": "24.17",
+        "milo": "20.45"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "alice",
+    "amount": "217.04",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "tom",
+    "amount": "257.30",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "21.74",
+        "gus": "24.16",
+        "bob": "31.41",
+        "alice": "13.29",
+        "jo": "18.12",
+        "eli": "22.95",
+        "nora": "13.29",
+        "fay": "21.74",
+        "hana": "7.25",
+        "quinn": "18.12",
+        "raj": "15.70",
+        "tom": "9.66",
+        "dana": "26.58",
+        "milo": "13.29"
+      }
+    }
+  },
+  {
+    "description": "Flights",
+    "payer": "raj",
+    "amount": "5396.39",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "273.73",
+        "gus": "156.42",
+        "bob": "234.63",
+        "alice": "234.63",
+        "jo": "175.97",
+        "eli": "469.25",
+        "nora": "351.94",
+        "cy": "136.86",
+        "fay": "371.49",
+        "hana": "508.35",
+        "quinn": "567.01",
+        "lena": "488.80",
+        "raj": "547.46",
+        "tom": "371.49",
+        "dana": "156.42",
+        "milo": "351.94"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "lena",
+    "amount": "354.77",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "3.64",
+        "gus": "1.82",
+        "bob": "9.09",
+        "alice": "7.27",
+        "jo": "1.82",
+        "eli": "3.64",
+        "nora": "10.91",
+        "cy": "5.46",
+        "fay": "7.27",
+        "hana": "7.27",
+        "quinn": "5.45",
+        "lena": "3.64",
+        "raj": "9.09",
+        "tom": "5.45",
+        "dana": "7.27",
+        "milo": "10.91"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "tom",
+    "amount": "683.00",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "alice",
+    "amount": "463.20",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "alice",
+    "amount": "62.53",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "bob",
+        "alice",
+        "cy",
+        "hana",
+        "tom",
+        "dana"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "nora",
+    "amount": "291.84",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "21.41",
+        "gus": "14.65",
+        "bob": "5.63",
+        "alice": "7.89",
+        "jo": "16.90",
+        "eli": "19.16",
+        "cy": "23.66",
+        "fay": "9.01",
+        "hana": "11.27",
+        "quinn": "31.55",
+        "lena": "21.41",
+        "raj": "25.92",
+        "tom": "30.42",
+        "dana": "19.16",
+        "milo": "33.80"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "alice",
+    "amount": "56.14",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "bob",
+        "lena",
+        "dana"
+      ]
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "hana",
+    "amount": "87.26",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "hana",
+    "amount": "159.76",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "gus",
+        "bob",
+        "jo",
+        "eli",
+        "fay",
+        "raj",
+        "tom",
+        "dana"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "eli",
+    "amount": "93.88",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "4.50",
+        "gus": "5.54",
+        "bob": "4.16",
+        "alice": "5.89",
+        "jo": "9.01",
+        "eli": "7.62",
+        "nora": "3.12",
+        "cy": "1.73",
+        "fay": "5.20",
+        "hana": "5.20",
+        "quinn": "2.77",
+        "lena": "8.66",
+        "raj": "7.27",
+        "tom": "6.24",
+        "dana": "7.27",
+        "milo": "9.70"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "tom",
+    "amount": "131.47",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "7.13",
+        "gus": "12.92",
+        "bob": "6.69",
+        "alice": "5.35",
+        "jo": "12.92",
+        "eli": "10.25",
+        "nora": "11.14",
+        "cy": "4.01",
+        "fay": "11.59",
+        "hana": "3.12",
+        "quinn": "7.58",
+        "lena": "9.36",
+        "raj": "7.13",
+        "tom": "12.48",
+        "dana": "5.79",
+        "milo": "4.01"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "673.46",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "48.77",
+        "gus": "37.16",
+        "bob": "51.09",
+        "alice": "16.26",
+        "jo": "25.54",
+        "eli": "46.45",
+        "nora": "46.45",
+        "cy": "69.67",
+        "fay": "11.61",
+        "hana": "34.83",
+        "quinn": "18.58",
+        "lena": "44.12",
+        "raj": "69.67",
+        "tom": "46.44",
+        "dana": "41.80",
+        "milo": "65.02"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "eli",
+    "amount": "244.39",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "hana",
+    "amount": "329.41",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "17.41",
+        "gus": "16.07",
+        "bob": "8.04",
+        "alice": "12.05",
+        "jo": "37.49",
+        "eli": "17.41",
+        "nora": "8.03",
+        "cy": "8.03",
+        "fay": "30.80",
+        "hana": "40.17",
+        "quinn": "29.46",
+        "lena": "21.43",
+        "raj": "28.12",
+        "tom": "34.82",
+        "dana": "9.37",
+        "milo": "10.71"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "milo",
+    "amount": "210.06",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "jo",
+    "amount": "233.04",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "26.83",
+        "gus": "20.12",
+        "bob": "41.91",
+        "cy": "26.82",
+        "fay": "35.21",
+        "hana": "40.24",
+        "dana": "41.91"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "alice",
+    "amount": "300.36",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "9.26",
+        "gus": "20.57",
+        "bob": "23.66",
+        "alice": "28.80",
+        "jo": "12.34",
+        "eli": "22.63",
+        "nora": "17.49",
+        "cy": "25.72",
+        "fay": "23.66",
+        "hana": "5.14",
+        "quinn": "19.54",
+        "lena": "18.52",
+        "raj": "6.17",
+        "tom": "28.80",
+        "dana": "10.29",
+        "milo": "27.77"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "bob",
+    "amount": "422.82",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "cy",
+    "amount": "232.01",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "bob",
+    "amount": "499.19",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "3.71",
+        "gus": "11.11",
+        "bob": "1.85",
+        "alice": "11.11",
+        "jo": "1.85",
+        "eli": "5.56",
+        "nora": "7.41",
+        "cy": "3.71",
+        "fay": "11.11",
+        "hana": "11.11",
+        "quinn": "5.56",
+        "lena": "3.70",
+        "raj": "11.11",
+        "tom": "3.70",
+        "dana": "3.70",
+        "milo": "3.70"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "cy",
+    "amount": "67.10",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "tom",
+    "amount": "122.67",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "jo",
+        "nora",
+        "lena",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "cy",
+    "amount": "302.35",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "11.11",
+        "gus": "1.85",
+        "bob": "5.56",
+        "alice": "11.11",
+        "jo": "1.85",
+        "eli": "9.26",
+        "nora": "3.70",
+        "cy": "7.41",
+        "fay": "1.85",
+        "hana": "5.56",
+        "quinn": "7.41",
+        "lena": "11.11",
+        "raj": "9.26",
+        "tom": "3.70",
+        "dana": "3.70",
+        "milo": "5.56"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "bob",
+    "amount": "12.34",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "0.38",
+        "gus": "0.71",
+        "bob": "0.33",
+        "alice": "0.71",
+        "jo": "0.75",
+        "eli": "0.52",
+        "nora": "0.75",
+        "cy": "0.80",
+        "fay": "0.66",
+        "hana": "0.85",
+        "quinn": "0.61",
+        "lena": "1.41",
+        "raj": "1.13",
+        "tom": "0.47",
+        "dana": "0.85",
+        "milo": "1.41"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "fay",
+    "amount": "49.68",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "4.24",
+        "gus": "1.79",
+        "bob": "2.93",
+        "alice": "1.47",
+        "jo": "4.07",
+        "eli": "2.44",
+        "nora": "2.61",
+        "cy": "3.58",
+        "fay": "0.81",
+        "hana": "4.89",
+        "quinn": "3.75",
+        "lena": "4.23",
+        "raj": "4.56",
+        "tom": "3.42",
+        "dana": "1.63",
+        "milo": "3.26"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "hana",
+    "amount": "458.84",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "42.76",
+        "gus": "21.38",
+        "bob": "42.76",
+        "jo": "42.76",
+        "eli": "29.60",
+        "nora": "31.25",
+        "cy": "32.89",
+        "fay": "16.45",
+        "hana": "29.60",
+        "quinn": "11.51",
+        "lena": "36.18",
+        "raj": "21.38",
+        "tom": "47.69",
+        "dana": "14.80",
+        "milo": "37.83"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "cy",
+    "amount": "255.79",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "gus",
+        "eli",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Reimbursement",
+    "payer": "omar",
+    "amount": "1027.76",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "hana": "1027.76"
+      }
+    }
+  },
+  {
+    "description": "Gas",
+    "payer": "cy",
+    "amount": "41.23",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "eli",
+        "nora",
+        "cy",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "lena",
+    "amount": "364.08",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Reimbursement",
+    "payer": "fay",
+    "amount": "3354.38",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "hana": "3354.38"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "nora",
+    "amount": "640.50",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "milo",
+    "amount": "442.11",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "74.20",
+        "gus": "24.73",
+        "bob": "43.28",
+        "eli": "37.10",
+        "nora": "86.57",
+        "cy": "49.47",
+        "fay": "68.02",
+        "tom": "18.55",
+        "dana": "40.19"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "lena",
+    "amount": "334.85",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "cy",
+        "fay",
+        "hana",
+        "lena",
+        "raj",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "omar",
+    "amount": "302.70",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "76.80",
+        "nora": "63.25",
+        "cy": "31.63",
+        "hana": "36.14",
+        "tom": "94.88"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "hana",
+    "amount": "119.32",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "tom",
+    "amount": "911.11",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "eli",
+    "amount": "20.29",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "7.83",
+        "bob": "3.56",
+        "tom": "3.20",
+        "milo": "5.70"
+      }
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "lena",
+    "amount": "232.89",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "nora",
+    "amount": "367.08",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "30.31",
+        "nora": "57.25",
+        "hana": "70.72",
+        "quinn": "63.99",
+        "lena": "20.21",
+        "dana": "80.82",
+        "milo": "43.78"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "raj",
+    "amount": "107.91",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "7.49",
+        "gus": "6.74",
+        "bob": "5.62",
+        "alice": "5.62",
+        "jo": "3.75",
+        "eli": "7.49",
+        "nora": "3.00",
+        "cy": "7.87",
+        "fay": "5.25",
+        "hana": "8.62",
+        "quinn": "9.37",
+        "lena": "4.12",
+        "raj": "7.12",
+        "tom": "9.74",
+        "dana": "9.37",
+        "milo": "6.74"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "lena",
+    "amount": "382.29",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "15.40",
+        "gus": "19.60",
+        "bob": "26.61",
+        "alice": "25.21",
+        "jo": "19.60",
+        "eli": "22.41",
+        "nora": "36.41",
+        "cy": "42.01",
+        "fay": "11.20",
+        "hana": "37.81",
+        "quinn": "11.20",
+        "lena": "12.60",
+        "raj": "33.61",
+        "tom": "25.21",
+        "dana": "25.21",
+        "milo": "18.20"
+      }
+    }
+  },
+  {
+    "description": "Cash advance",
+    "payer": "tom",
+    "amount": "1195.35",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "hana": "1195.35"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "dana",
+    "amount": "43.51",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "24.63",
+        "alice": "18.88"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "dana",
+    "amount": "424.62",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "cy",
+        "hana",
+        "quinn",
+        "lena",
+        "tom",
+        "dana"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "quinn",
+    "amount": "695.18",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "jo",
+    "amount": "558.27",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "nora",
+    "amount": "40.33",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "hana",
+    "amount": "1200.85",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "omar",
+    "amount": "87.53",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "jo",
+    "amount": "269.80",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "alice",
+    "amount": "564.75",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "cy",
+    "amount": "817.06",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "66.59",
+        "gus": "66.59",
+        "bob": "61.47",
+        "alice": "51.23",
+        "jo": "15.37",
+        "eli": "64.03",
+        "nora": "61.47",
+        "cy": "76.84",
+        "fay": "51.23",
+        "hana": "28.17",
+        "quinn": "48.67",
+        "lena": "56.35",
+        "raj": "33.30",
+        "tom": "53.79",
+        "dana": "20.49",
+        "milo": "61.47"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "jo",
+    "amount": "1123.27",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "alice": "315.92",
+        "eli": "105.31",
+        "quinn": "175.51",
+        "lena": "222.31",
+        "dana": "304.22"
+      }
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "gus",
+    "amount": "38.04",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "quinn",
+        "lena",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "raj",
+    "amount": "238.29",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "raj",
+    "amount": "733.52",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "69.29",
+        "gus": "19.12",
+        "bob": "64.51",
+        "alice": "31.06",
+        "jo": "33.45",
+        "eli": "21.50",
+        "nora": "69.29",
+        "cy": "40.62",
+        "fay": "19.12",
+        "hana": "66.90",
+        "quinn": "64.51",
+        "lena": "57.34",
+        "raj": "23.89",
+        "tom": "50.18",
+        "dana": "45.40",
+        "milo": "57.34"
+      }
+    }
+  },
+  {
+    "description": "Drinks",
+    "payer": "lena",
+    "amount": "369.76",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "tom",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Taxi/Uber",
+    "payer": "cy",
+    "amount": "55.36",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Breakfast",
+    "payer": "bob",
+    "amount": "216.30",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "gus": "36.47",
+        "jo": "26.41",
+        "eli": "32.69",
+        "cy": "26.41",
+        "raj": "36.47",
+        "dana": "26.41",
+        "milo": "31.44"
+      }
+    }
+  },
+  {
+    "description": "Groceries",
+    "payer": "dana",
+    "amount": "545.84",
+    "split": {
+      "type": "percent",
+      "percents": {
+        "omar": "3.13",
+        "gus": "7.81",
+        "bob": "4.69",
+        "alice": "7.81",
+        "jo": "6.25",
+        "eli": "6.25",
+        "nora": "7.81",
+        "cy": "7.81",
+        "fay": "1.56",
+        "hana": "6.25",
+        "quinn": "6.25",
+        "lena": "4.69",
+        "raj": "9.38",
+        "tom": "9.37",
+        "dana": "6.25",
+        "milo": "4.69"
+      }
+    }
+  },
+  {
+    "description": "Activity",
+    "payer": "raj",
+    "amount": "1424.07",
+    "split": {
+      "type": "equal",
+      "participants": [
+        "omar",
+        "gus",
+        "bob",
+        "alice",
+        "jo",
+        "eli",
+        "nora",
+        "cy",
+        "fay",
+        "hana",
+        "quinn",
+        "lena",
+        "raj",
+        "tom",
+        "dana",
+        "milo"
+      ]
+    }
+  },
+  {
+    "description": "Cash advance",
+    "payer": "dana",
+    "amount": "2441.37",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "hana": "2441.37"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "omar",
+    "amount": "396.64",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "34.00",
+        "gus": "37.77",
+        "bob": "20.15",
+        "alice": "17.63",
+        "jo": "36.52",
+        "eli": "36.52",
+        "nora": "8.81",
+        "cy": "12.59",
+        "fay": "17.63",
+        "hana": "36.52",
+        "quinn": "7.55",
+        "lena": "36.52",
+        "raj": "37.77",
+        "tom": "31.48",
+        "dana": "15.11",
+        "milo": "10.07"
+      }
+    }
+  },
+  {
+    "description": "Museum tickets",
+    "payer": "omar",
+    "amount": "380.43",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "27.74",
+        "gus": "6.60",
+        "bob": "31.70",
+        "alice": "31.70",
+        "jo": "36.99",
+        "eli": "11.89",
+        "nora": "33.02",
+        "cy": "36.99",
+        "fay": "19.81",
+        "hana": "13.21",
+        "quinn": "19.81",
+        "lena": "35.67",
+        "raj": "7.93",
+        "tom": "10.57",
+        "dana": "27.74",
+        "milo": "29.06"
+      }
+    }
+  },
+  {
+    "description": "Dinner",
+    "payer": "raj",
+    "amount": "493.21",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "36.94",
+        "gus": "53.57",
+        "bob": "36.94",
+        "alice": "22.17",
+        "jo": "24.01",
+        "eli": "27.71",
+        "nora": "18.47",
+        "cy": "48.03",
+        "fay": "40.64",
+        "hana": "11.08",
+        "quinn": "22.17",
+        "lena": "16.63",
+        "raj": "25.86",
+        "tom": "22.17",
+        "dana": "36.94",
+        "milo": "49.88"
+      }
+    }
+  },
+  {
+    "description": "Lunch",
+    "payer": "dana",
+    "amount": "163.42",
+    "split": {
+      "type": "exact",
+      "amounts": {
+        "omar": "12.42",
+        "gus": "13.91",
+        "bob": "11.92",
+        "alice": "7.95",
+        "jo": "11.92",
+        "eli": "9.93",
+        "nora": "14.41",
+        "cy": "2.48",
+        "fay": "12.92",
+        "hana": "5.46",
+        "quinn": "11.42",
+        "lena": "4.47",
+        "raj": "10.43",
+        "tom": "12.42",
+        "dana": "9.44",
+        "milo": "11.92"
+      }
+    }
+  }
+]

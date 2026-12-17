@@ -1,39 +1,26 @@
-"""Opposite-pair reduction: cancel balances that are exact opposites (+x / -x).
-
-One pass with a hash map from |debt| -> debtors owing exactly that amount.
-For each creditor, look up the same amount in O(1). O(N) overall.
-
-Why it is safe: a {+x, -x} pair is a zero-sum group of size 2, which needs
-at least 1 payment, so settling it with exactly 1 is optimal. Removing a
-zero-sum group leaves an independent subproblem, and the minimum total is
-(people - number of zero-sum groups), so each cancelled pair is a gain.
-"""
-
-from collections import defaultdict
-
-
 def reduce_opposite_pairs(balances):
-    """balances: {person: cents} summing to zero.
+    debtors = {}
+    for person in balances:
+        amount = balances[person]
+        if amount < 0:
+            owed = -amount
+            if owed not in debtors:
+                debtors[owed] = []
+            debtors[owed].append(person)
 
-    Returns (payments, remaining):
-      payments  - list of (debtor, creditor, cents), one per cancelled pair
-      remaining - {person: cents} for everyone still unsettled (nonzero)
-    """
-    debtors = defaultdict(list)  # |amount| -> [debtors]
-    for person, b in balances.items():
-        if b < 0:
-            debtors[-b].append(person)
-
-    payments, remaining = [], {}
-    for person, b in balances.items():
-        if b > 0:
-            if debtors.get(b):
-                payments.append((debtors[b].pop(), person, b))
+    payments = []
+    remaining = {}
+    for person in balances:
+        amount = balances[person]
+        if amount > 0:
+            if amount in debtors and len(debtors[amount]) > 0:
+                debtor = debtors[amount].pop()
+                payments.append((debtor, person, amount))
             else:
-                remaining[person] = b
+                remaining[person] = amount
 
-    for amount, people in debtors.items():
-        for person in people:
-            remaining[person] = -amount
+    for owed in debtors:
+        for person in debtors[owed]:
+            remaining[person] = -owed
 
     return payments, remaining
